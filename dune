@@ -1,0 +1,6 @@
+(dirs src test)
+
+(melange.emit
+ (target dist)
+ (libraries pi_mcpls)
+ (module_systems esm))

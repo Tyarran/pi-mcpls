@@ -1,0 +1,6 @@
+(library
+ (name pi_mcpls_bindings)
+ (wrapped false)
+ (modes melange)
+ (preprocess
+  (pps melange.ppx)))
