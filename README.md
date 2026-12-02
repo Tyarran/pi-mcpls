@@ -19,6 +19,7 @@ It replaces `pi-lens` with a thin layer: mcpls runs the language servers you con
   - `⏳ diagnostics non disponibles (timeout)` when the deadline passed;
   - `⚠️ diagnostics indisponibles (erreur mcpls)` when mcpls is missing, crashed, or has no `get_diagnostics` tool.
 - The `write` or `edit` itself never fails because of pi-mcpls.
+- In the interface, the appended text is drawn below the diff of `edit` (and below the result of `write`), colored by severity.
 - A rule added to the system prompt tells the agent that it does not need `lsp_get_diagnostics` for the file it just changed.
 
 Which language servers run, and when, is decided by your mcpls configuration. Heavy servers can start on demand and stop when idle with `start = "on_demand"` and `idle_stop_seconds` (see the [mcpls configuration guide](https://bug-ops.github.io/mcpls/guide/configuration.html)).

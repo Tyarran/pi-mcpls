@@ -14,3 +14,7 @@ let timedOut: string;
 let unavailable: string;
 
 let guideline: string;
+
+let header: string;
+
+let isInjected: string => bool;

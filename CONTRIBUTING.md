@@ -49,10 +49,11 @@ Dependencies only point downwards: `extension` uses `core` and `bindings`; `core
 | `Diagnostics` | Decodes a `get_diagnostics` answer and formats it compactly |
 | `Injection` | Decides what to append after an edit, and the texts shown to the model |
 | `Doctor` | Texts of `/mcpls-doctor` |
+| `Display` | Finds the text appended to a result and gives each line a tone for the interface |
 
 ### Bindings
 
-`Pi`, `PiTool` and `Node` declare externals and the records they exchange with JavaScript. They contain no logic beyond building the values JavaScript expects.
+`Pi`, `PiTool`, `PiTui` and `Node` declare externals and the records they exchange with JavaScript. They contain no logic beyond building the values JavaScript expects; `Pi.decorateToolResults` is the only glue, wrapping the renderer pi would use for a tool.
 
 ### Extension
 
@@ -62,6 +63,7 @@ Dependencies only point downwards: `extension` uses `core` and `bindings`; `core
 | `State` | The only module-level mutable state: the current session |
 | `Mirror` | Registers every mcpls tool as an `lsp_*` pi tool |
 | `DiagnosticsHook` | The `tool_result` handler that appends diagnostics after `write` and `edit` |
+| `DiagnosticsView` | Draws the appended diagnostics below the built-in result of `write` and `edit` |
 | `Guidance` | The system prompt rule about automatic diagnostics |
 | `DoctorCommand` | `/mcpls-doctor` and the `mcpls doctor` run |
 | `Extension` | Entry point: session lifecycle and wiring, nothing else |

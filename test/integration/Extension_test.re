@@ -137,6 +137,77 @@ L2:5 error [ruff F401] unused import|js}],
   });
 });
 
+describe("diagnostics under the diff", () => {
+  let result = texts =>
+    Json.object_([
+      (
+        "content",
+        Js.Json.array(
+          Array.map(
+            text =>
+              Json.object_([
+                ("type", Js.Json.string("text")),
+                ("text", Js.Json.string(text)),
+              ]),
+            texts,
+          ),
+        ),
+      ),
+    ]);
+
+  let rendered = (toolName, texts) => {
+    let fake = FakePi.create(~timeoutSeconds=1, ~cwd);
+    Extension.activate(FakePi.api(fake));
+    FakePi.renderResult(fake, toolName, result(texts));
+  };
+
+  test("adds the appended diagnostics below the built-in result", () =>
+    expect(
+      rendered(
+        "edit",
+        [|
+          "done",
+          {js|Diagnostics LSP :
+L2:5 error [ruff F401] unused import|js},
+        |],
+      ),
+    )
+    |> toEqual(
+         Js.Json.parseExn(
+           {|{"children":[{"base":true},{"lines":1},{"text":"<muted>Diagnostics LSP :\n<error>L2:5 error [ruff F401] unused import","paddingX":1,"paddingY":0}]}|},
+         ),
+       )
+  );
+
+  test("shows the timeout notice after write", () =>
+    expect(rendered("write", [|"done", Injection.timedOut|]))
+    |> toEqual(
+         Json.object_([
+           (
+             "children",
+             Js.Json.array([|
+               Json.object_([("base", Js.Json.boolean(true))]),
+               Json.object_([("lines", Js.Json.number(1.))]),
+               Json.object_([
+                 ("text", Js.Json.string("<warning>" ++ Injection.timedOut)),
+                 ("paddingX", Js.Json.number(1.)),
+                 ("paddingY", Js.Json.number(0.)),
+               ]),
+             |]),
+           ),
+         ]),
+       )
+  );
+
+  testAll(
+    "keeps the built-in result otherwise",
+    [("edit", [|"done"|]), ("read", [|"done", Injection.timedOut|])],
+    ((toolName, texts)) =>
+    expect(rendered(toolName, texts))
+    |> toEqual(Js.Json.parseExn({|{"base":true}|}))
+  );
+});
+
 describe("prompt guideline", () =>
   testPromise("is added once", () =>
     withSession(fake => {

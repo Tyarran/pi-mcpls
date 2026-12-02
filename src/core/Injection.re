@@ -13,7 +13,14 @@ let unavailable = {js|⚠️ diagnostics indisponibles (erreur mcpls)|js};
 
 let guideline = "LSP diagnostics of the file changed by write or edit are appended to its result automatically; call lsp_get_diagnostics only for other files.";
 
-let header = "Diagnostics LSP :\n";
+let header = "Diagnostics LSP :";
+
+let withHeader = body => header ++ "\n" ++ body;
+
+let isInjected = text =>
+  text == timedOut
+  || text == unavailable
+  || String.starts_with(~prefix=header ++ "\n", text);
 
 let retryableCodes = [(-32051), (-32055)];
 
@@ -25,8 +32,8 @@ let fromReport = report =>
   | Diagnostics.Clean => Done(None)
   | Pending => Retry
   | Found(diagnostics) =>
-    Done(Some(header ++ Diagnostics.format(diagnostics)))
-  | Unreadable(raw) => Done(Some(header ++ raw))
+    Done(Some(withHeader(Diagnostics.format(diagnostics))))
+  | Unreadable(raw) => Done(Some(withHeader(raw)))
   };
 
 let step = response =>

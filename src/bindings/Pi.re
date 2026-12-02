@@ -36,6 +36,29 @@ type systemPromptOptions;
 
 type beforeAgentStartEvent = {systemPromptOptions};
 
+type decorateResult =
+  (Js.Json.t, PiTui.component, PiTui.theme, int) => PiTui.component;
+
+let decorateToolResults: (api, array(string), decorateResult) => unit = [%mel.raw
+  {|function (pi, toolNames, decorate) {
+    pi.registerToolRenderer((toolName, next) => {
+      const base = next();
+      if (!toolNames.includes(toolName) || !base || !base.renderResult) return base;
+      return {
+        ...base,
+        renderResult(result, options, theme, context) {
+          const innerContext = Object.assign(Object.create(context), {
+            lastComponent: context.state.piMcplsInner,
+          });
+          const inner = base.renderResult(result, options, theme, innerContext);
+          context.state.piMcplsInner = inner;
+          return decorate(result, inner, theme, context.outputPad ?? 0);
+        },
+      };
+    });
+  }|}
+];
+
 [@mel.send] external settings: api => Js.Dict.t(Js.Json.t) = "getSettings";
 
 [@mel.send] external notify: (ui, string, level) => unit = "notify";

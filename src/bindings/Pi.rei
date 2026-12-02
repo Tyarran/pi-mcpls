@@ -36,6 +36,11 @@ type systemPromptOptions;
 
 type beforeAgentStartEvent = {systemPromptOptions};
 
+type decorateResult =
+  (Js.Json.t, PiTui.component, PiTui.theme, int) => PiTui.component;
+
+let decorateToolResults: (api, array(string), decorateResult) => unit;
+
 let settings: api => Js.Dict.t(Js.Json.t);
 
 let notify: (ui, string, level) => unit;

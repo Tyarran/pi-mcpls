@@ -8,9 +8,11 @@ let create: (~timeoutSeconds: int, ~cwd: string) => t = [%mel.raw
       handlers: {},
       tools: new Map(),
       commands: new Map(),
+      resolvers: [],
       notifications: [],
       context: null,
       on(name, handler) { this.handlers[name] = handler; },
+      registerToolRenderer(resolver) { this.resolvers.push(resolver); },
       registerTool(definition) { this.tools.set(definition.name, definition); },
       registerCommand(name, command) { this.commands.set(name, command); },
       getSettings() { return { "pi-mcpls": { diagnosticsTimeoutSeconds: timeoutSeconds } }; },
@@ -48,6 +50,27 @@ let runCommand: (t, string) => Js.Promise.t(array(string)) = [%mel.raw
 
 let sleep: int => Js.Promise.t(unit) = [%mel.raw
   {|function (ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }|}
+];
+
+let renderResult: (t, string, Js.Json.t) => Js.Json.t = [%mel.raw
+  {|function (fake, toolName, result) {
+    const base = {
+      renderResult: (_result, _options, _theme, context) =>
+        context.lastComponent ?? { base: true },
+    };
+    const renderers = fake.resolvers.reduce(
+      (next, resolver) => resolver(toolName, () => next) ?? next,
+      base,
+    );
+    const theme = { fg: (color, text) => "<" + color + ">" + text };
+    const component = renderers.renderResult(
+      result,
+      { expanded: false, isPartial: false },
+      theme,
+      { state: {}, outputPad: 1 },
+    );
+    return JSON.parse(JSON.stringify(component));
+  }|}
 ];
 
 let editEvent = (~toolName="edit", ~isError=false, path) =>

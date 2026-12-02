@@ -35,6 +35,7 @@ let activate = pi => {
     },
   );
   DiagnosticsHook.register(pi);
+  DiagnosticsView.register(pi);
   Guidance.register(pi);
   DoctorCommand.register(pi);
 };

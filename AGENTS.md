@@ -30,9 +30,10 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing code: it holds the archi
 | How mcpls is spawned or talked to | `extension/Client`, `core/JsonRpc`, `core/McpProtocol` |
 | Which tools are exposed and how | `extension/Mirror`, `core/ToolNames` |
 | What is appended after an edit | `core/Injection`, `core/Diagnostics`, `extension/DiagnosticsHook` |
+| How it is drawn in the interface | `core/Display`, `extension/DiagnosticsView`, `bindings/PiTui` |
 | `/mcpls-doctor` | `core/Doctor`, `extension/DoctorCommand` |
 | What the agent is told | `core/Injection.guideline`, `skills/lsp-tools/SKILL.md` |
-| Calls into pi or Node | `bindings/Pi`, `bindings/PiTool`, `bindings/Node` |
+| Calls into pi or Node | `bindings/Pi`, `bindings/PiTool`, `bindings/PiTui`, `bindings/Node` |
 
 Adding a module means adding its `.rei`, a test file for core modules, and a row in the tables of CONTRIBUTING.md.
 
@@ -43,6 +44,7 @@ The pi API is typed in `node_modules/@earendil-works/pi-coding-agent/dist/core/e
 - `tool_result` handlers may return a partial patch; replacing `content` drops `structuredContent` unless it is returned too. Nested calls (from codemode) go through the same handler.
 - `pi.registerTool` works after startup and accepts any JSON Schema as `parameters`, so mcpls schemas are passed through unchanged.
 - `before_agent_start` exposes mutable `systemPromptOptions.promptGuidelines`; pushing to it patches the prompt without replacing it.
+- `pi.registerToolRenderer` resolvers receive `next()`, the renderers pi would use otherwise. The built-in `edit` draws its diff in `renderCall` and reuses `context.lastComponent` in `renderResult`, so the wrapper keeps the inner component in `context.state` and hands it back as `lastComponent`. `@earendil-works/pi-tui` is an ES module that Jest cannot load: tests map it to `test/stubs/pi-tui.cjs`.
 - mcpls (0.11): `get_diagnostics` re-reads the file from disk; it fails with `-32051` (initializing) or `-32055` (not started) while a server is not ready, and with `no LSP server configured for language: …` for an uncovered file. The answer has `structuredContent` with 1-based positions and string severities.
 - The injected texts `⏳ diagnostics non disponibles (timeout)` and `⚠️ diagnostics indisponibles (erreur mcpls)` were chosen by the user; keep them.
 
