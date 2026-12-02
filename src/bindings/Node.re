@@ -7,7 +7,10 @@ type writable;
 type spawnOptions = {
   cwd: string,
   stdio: array(string),
+  env: Js.Dict.t(string),
 };
+
+[@mel.scope "process"] external environment: Js.Dict.t(string) = "env";
 
 [@mel.module "node:child_process"]
 external spawn: (string, array(string), spawnOptions) => childProcess =

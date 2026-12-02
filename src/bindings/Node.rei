@@ -7,7 +7,10 @@ type writable;
 type spawnOptions = {
   cwd: string,
   stdio: array(string),
+  env: Js.Dict.t(string),
 };
+
+let environment: Js.Dict.t(string);
 
 let spawn: (string, array(string), spawnOptions) => childProcess;
 

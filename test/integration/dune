@@ -1,0 +1,11 @@
+(melange.emit
+ (target jest)
+ (libraries
+  pi_mcpls
+  pi_mcpls_core
+  pi_mcpls_bindings
+  melange-jest.jest)
+ (module_systems
+  (commonjs cjs))
+ (preprocess
+  (pps melange.ppx)))
