@@ -27,7 +27,7 @@
   "scripts": {
     "build": "dune build",
     "fmt": "dune build @fmt --auto-promote",
-    "test": "dune build && jest --passWithNoTests"
+    "test": "dune build && jest"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"
