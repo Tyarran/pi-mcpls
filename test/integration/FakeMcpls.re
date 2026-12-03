@@ -38,6 +38,8 @@ const diagnose = (id, file) => {
   if (file.endsWith("starting.py") && attempts[file] < 3)
     return send({ id, error: { code: -32051, message: "still initializing" } });
   if (file.endsWith("starting.py")) return send({ id, result: published([]) });
+  if (file.endsWith("outside.re"))
+    return send({ id, error: { code: -32602, message: `path outside workspace: ${file}` } });
   return send({ id, error: { code: -32603, message: "no LSP server configured for language: markdown" } });
 };
 

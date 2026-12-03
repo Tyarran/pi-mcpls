@@ -24,8 +24,13 @@ let isInjected = text =>
 
 let retryableCodes = [(-32051), (-32055)];
 
+let notCoveredMarkers = [
+  "no LSP server configured for language",
+  "path outside workspace",
+];
+
 let notCovered = message =>
-  Json.contains(~part="no LSP server configured for language", message);
+  List.exists(part => Json.contains(~part, message), notCoveredMarkers);
 
 let fromReport = report =>
   switch (report) {

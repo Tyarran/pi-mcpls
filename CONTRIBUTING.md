@@ -115,7 +115,7 @@ Run `npm run fmt` before committing. The CI rejects unformatted code.
 - Every core module has a test file named after it: `test/core/Diagnostics_test.re`.
 - Tests use the public interface (`.rei`) only.
 - Prefer `testAll` with a table of cases to repeated tests.
-- `test/integration/` loads the extension with `FakePi` and replaces `mcpls` on the `PATH` with `FakeMcpls`, a small Node script whose answers depend on the file name (`bad.py`, `clean.py`, `slow.py`, `starting.py`, anything else is not covered). Extend them when the extension relies on another behavior.
+- `test/integration/` loads the extension with `FakePi` and replaces `mcpls` on the `PATH` with `FakeMcpls`, a small Node script whose answers depend on the file name (`bad.py`, `clean.py`, `slow.py`, `starting.py`, `outside.re`, anything else is not covered). Extend them when the extension relies on another behavior.
 - A bug fix comes with a test that fails without the fix.
 
 ## Workflow

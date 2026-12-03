@@ -56,6 +56,16 @@ describe("Injection.step", () =>
         Injection.Done(None),
       ),
       (
+        rejected(-32602, "path outside workspace: /elsewhere/a.re"),
+        Injection.Done(None),
+      ),
+      (
+        answered(
+          {|{"content":[{"type":"text","text":"path outside workspace: /elsewhere/a.re"}],"isError":true}|},
+        ),
+        Injection.Done(None),
+      ),
+      (
         rejected(-32603, "boom"),
         Injection.Done(Some(Injection.unavailable)),
       ),

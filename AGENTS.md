@@ -45,7 +45,7 @@ The pi API is typed in `node_modules/@earendil-works/pi-coding-agent/dist/core/e
 - `pi.registerTool` works after startup and accepts any JSON Schema as `parameters`, so mcpls schemas are passed through unchanged.
 - `before_agent_start` exposes mutable `systemPromptOptions.promptGuidelines`; pushing to it patches the prompt without replacing it.
 - `pi.registerToolRenderer` resolvers receive `next()`, the renderers pi would use otherwise. The built-in `edit` draws its diff in `renderCall` and reuses `context.lastComponent` in `renderResult`, so the wrapper keeps the inner component in `context.state` and hands it back as `lastComponent`. `@earendil-works/pi-tui` is an ES module that Jest cannot load: tests map it to `test/stubs/pi-tui.cjs`.
-- mcpls (0.11): `get_diagnostics` re-reads the file from disk; it fails with `-32051` (initializing) or `-32055` (not started) while a server is not ready, and with `no LSP server configured for language: …` for an uncovered file. The answer has `structuredContent` with 1-based positions and string severities.
+- mcpls (0.11): `get_diagnostics` re-reads the file from disk; it fails with `-32051` (initializing) or `-32055` (not started) while a server is not ready, and with `no LSP server configured for language: …` for an uncovered file, or `-32602` `path outside workspace: …` for a file outside the project; both mean nothing is appended. The answer has `structuredContent` with 1-based positions and string severities.
 - The injected texts `⏳ diagnostics non disponibles (timeout)` and `⚠️ diagnostics indisponibles (erreur mcpls)` were chosen by the user; keep them.
 
 ## Reason and Melange pitfalls

@@ -98,6 +98,7 @@ L2:5 error [ruff F401] unused import|js}],
   expectAppended("clean.py", []);
   expectAppended("notes.md", []);
   expectAppended("starting.py", []);
+  expectAppended("outside.re", []);
   expectAppended("slow.py", [Injection.timedOut]);
 
   testPromise("ignores other tools and failed edits", () =>
